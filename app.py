@@ -43,6 +43,28 @@ def hello():
     name = request.args.get("name", "гость")
     return jsonify({"hello": name})
  
- 
+
+@app.post("/describe")
+def describe():
+    data = request.get_json(silent=True) or {}
+    product = data.get("product", "").strip()
+    if not product:
+        return jsonify({
+            "error": "Введите название товара"
+        }), 400
+    templates = [
+        f"{product} — отличный выбор для повседневного использования.",
+        f"Познакомьтесь с товаром «{product}». Практичный вариант для себя или в подарок.",
+        f"{product} — интересное решение для тех, кто ценит удобство.",
+        f"Обратите внимание на товар «{product}». Он может стать приятным приобретением."
+    ]
+    description = random.choice(templates)
+    return jsonify({
+        "description": description
+    })
+
+
+
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))

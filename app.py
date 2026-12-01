@@ -1,5 +1,6 @@
 # файл app.py — положить в корень репозитория cloud-backend
 import os
+import random
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from supabase import create_client
